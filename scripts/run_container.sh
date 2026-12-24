@@ -3,7 +3,11 @@ set -euo pipefail
 
 WORKDIR="/workspace"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT_DIR="$(cygpath -w "$SCRIPT_DIR")"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_DIR="$(cygpath -w "$PROJECT_DIR")"
+echo "$SCRIPT_DIR"
+echo "$PROJECT_DIR"
 ENV_DIR="$PROJECT_DIR/environment"
 REBUILD=false
 RESTART=false
